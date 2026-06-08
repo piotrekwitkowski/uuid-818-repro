@@ -6,7 +6,7 @@ Context: [aws-observability/aws-rum-web#818](https://github.com/aws-observabilit
 
 ## What it does
 
-1. Clones `aws-rum-web` at a pinned commit (default `9ca1fcf` — the #818 merge) and builds `cwr.js` via `webpack.prod.js`
+1. Clones `aws-rum-web` at a pinned commit (default `493469e` — the #818 merge on `main`) and bundles `cwr.js` via esbuild
 2. Creates a throwaway CW RUM app monitor (`uuid-818-repro`, `domain=localhost`), Cognito identity pool, and unauth IAM role with `rum:PutRumEvents` on that monitor
 3. Generates `bundle/index.html` that loads `cwr.js` against the throwaway monitor
 4. You serve `bundle/`, open it in a browser → the bundle sends real events to the prod RUM dataplane
@@ -23,7 +23,7 @@ Context: [aws-observability/aws-rum-web#818](https://github.com/aws-observabilit
 ```bash
 npm i
 
-# 1. build cwr.js from the pinned commit (default 9ca1fcf)
+# 1. build cwr.js from the pinned commit (default 493469e)
 npm run build
 # or pin a different commit:
 COMMIT=<sha> npm run build
